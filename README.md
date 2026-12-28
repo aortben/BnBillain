@@ -58,4 +58,4 @@ src/main/resources/templates/   Vistas Thymeleaf
 
 - [Álvaro Ortega Benítez](https://github.com/aortben)
 - [lopeconlacope13](https://github.com/lopeconlacope13)
-- [Gamer0-0-0-0](https://github.com/Gamer0-0-0-0)
+- [JesusManuelGC](https://github.com/JesusManuelGC)
