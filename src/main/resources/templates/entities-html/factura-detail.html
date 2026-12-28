@@ -79,7 +79,7 @@
 <div class="invoice-box">
 
     <div class="actions no-print">
-        <a th:href="@{/facturas}" class="btn btn-secondary btn-sm"
+        <a th:href="@{${#authorization.expression('hasRole(''ADMIN'') or hasRole(''MANAGER'')')} ? '/facturas' : '/mis-facturas'}" class="btn btn-secondary btn-sm"
            th:text="'⬅ ' + #{msg.guaridaD.comeback}">⬅ Volver al listado</a>
 
         <button onclick="window.print()" class="btn btn-danger btn-sm shadow"

@@ -14,7 +14,7 @@
                 Encuentra el lugar perfecto para tu próximo plan malvado.
             </p>
         </div>
-        <a th:href="@{/guaridas/new}" class="btn btn-primary btn-lg shadow-sm">
+        <a sec:authorize="hasAnyRole('ADMIN','MANAGER')" th:href="@{/guaridas/new}" class="btn btn-primary btn-lg shadow-sm">
             <span class="fs-5"></span> <span th:text="#{msg.guarida.new}">Nueva Guarida</span>
         </a>
     </div>
@@ -122,12 +122,12 @@
                    th:text="#{msg.guarida.details}">Ver Detalles</a>
 
                 <div class="btn-group">
-                    <a th:href="@{/guaridas/{id}/edit(id=${guarida.id})}"
+                    <a sec:authorize="hasAnyRole('ADMIN','MANAGER')" th:href="@{/guaridas/{id}/edit(id=${guarida.id})}"
                        class="btn btn-sm btn-outline-light"
                        th:title="#{msg.guarida.edit}"
                        th:text="#{msg.guarida.edit}">Editar</a>
 
-                    <a th:href="@{/guaridas/delete/{id}(id=${guarida.id})}"
+                    <a sec:authorize="hasAnyRole('ADMIN','MANAGER')" th:href="@{/guaridas/delete/{id}(id=${guarida.id})}"
                        class="btn btn-sm btn-outline-danger"
                        th:onclick="'return confirm(\'' + #{msg.guarida.deleteLiar} + '\');'"
                        th:title="#{msg.guarida.delete}"

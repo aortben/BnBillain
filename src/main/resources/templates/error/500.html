@@ -6,7 +6,7 @@
 <main class="flex-shrink-0">
     <div class="container">
         <h1 th:text="${errorCode}">500</h1>
-        <p class="lead" th:text="${errorMessage ?: #{msg.error.500.message}}">Ha ocurrido un error interno
+        <p class="lead" th:text="${errorMessage} ?: #{msg.error.500.message}">Ha ocurrido un error interno
             en el servidor.</p>
         <a href="/" class="btn btn-primary" th:text="#{msg.error.backHome}">Volver al inicio</a>
     </div>

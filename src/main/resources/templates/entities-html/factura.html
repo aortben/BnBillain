@@ -9,7 +9,7 @@
 
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h2 class="display-5" th:text="#{msg.factura.title}">Gestión de Facturas</h2>
-        <a th:href="@{/facturas/new}" class="btn btn-primary btn-lg shadow-sm"
+        <a sec:authorize="hasAnyRole('ADMIN','MANAGER')" th:href="@{/facturas/new}" class="btn btn-primary btn-lg shadow-sm"
            th:text="#{msg.factura.new}">
             + Nueva Factura
         </a>
@@ -64,7 +64,7 @@
 
                         <td class="text-center">
                             <div class="btn-group" role="group">
-                                <a th:href="@{/facturas/{id}/edit(id=${factura.id})}"
+                                <a sec:authorize="hasAnyRole('ADMIN','MANAGER')" th:href="@{/facturas/{id}/edit(id=${factura.id})}"
                                    class="btn btn-sm btn-primary"
                                    th:title="#{msg.factura.edit}"
                                    th:text="#{msg.factura.edit}">Editar</a>
@@ -72,7 +72,7 @@
                                 <a th:href="@{/facturas/{id}/verDetalle(id=${factura.id})}"
                                    class="btn btn-sm btn-info text-white"
                                    target="_blank"
-                                   th:text="#{msg.factura.receipt}">Resguardo</a> <a th:href="@{/facturas/delete/{id}(id=${factura.id})}"
+                                   th:text="#{msg.factura.receipt}">Resguardo</a> <a sec:authorize="hasAnyRole('ADMIN','MANAGER')" th:href="@{/facturas/delete/{id}(id=${factura.id})}"
                                                                                      class="btn btn-sm btn-dull-danger"
                                                                                      th:onclick="'return confirm(\'' + #{msg.factura.deleteInvo} + '\');'"
                                                                                      th:title="#{msg.factura.delete}"

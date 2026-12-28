@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -34,18 +35,23 @@ public class SecurityConfig {
                         // Permitimos el acceso a la raíz "/" (Index) y a los recursos estáticos
                         .requestMatchers("/", "/login", "/register", "/css/**", "/js/**", "/images/**", "/error/**").permitAll()
                         .requestMatchers("/admin/**").hasRole("ADMIN")
+                        // Consultas abiertas a cualquier villano (el recibo comprueba además que sea suyo)
+                        .requestMatchers(HttpMethod.GET, "/facturas/{id}/verDetalle", "/comodidades").authenticated()
+                        // Gestión: solo administradores y gestores
+                        .requestMatchers("/salas-secretas/**", "/facturas/**", "/comodidades/**",
+                                "/guaridas/new", "/guaridas/save", "/villanos/new", "/villanos/save",
+                                "/{seccion}/{id}/edit", "/{seccion}/update", "/{seccion}/delete/{id}")
+                        .hasAnyRole("ADMIN", "MANAGER")
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
                         .loginPage("/login")
-                        // --- CAMBIO CLAVE AQUÍ ---
-                        // Al loguearse, forzamos la ida a "/home" (Dashboard) en vez de "/" (Landing)
-                        .defaultSuccessUrl("/home", true)
+                        .defaultSuccessUrl("/", true)
                         .permitAll()
                 )
                 .oauth2Login(oauth -> oauth
                         .loginPage("/login")
-                        .successHandler(successHandler) // OJO: Revisa que este handler también redirija a /home
+                        .successHandler(successHandler)
                         .failureHandler(failureHandler)
                 )
                 .logout(logout -> logout

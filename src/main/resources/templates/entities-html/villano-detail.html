@@ -31,7 +31,7 @@
                     </ul>
 
                     <div class="mt-4 d-flex gap-2">
-                        <a th:href="@{/villanos/{id}/edit(id=${villano.id})}" class="btn btn-primary shadow"
+                        <a sec:authorize="hasAnyRole('ADMIN','MANAGER')" th:href="@{/villanos/{id}/edit(id=${villano.id})}" class="btn btn-primary shadow"
                            th:text="#{msg.villanoD.edit}">
                             Editar Perfil
                         </a>

@@ -131,12 +131,12 @@
                                    th:text="#{msg.factura.receipt}"
                                    target="_blank">Recibo</a>
 
-                                <a th:href="@{/reservas/{id}/edit(id=${r.id})}"
+                                <a sec:authorize="hasAnyRole('ADMIN','MANAGER')" th:href="@{/reservas/{id}/edit(id=${r.id})}"
                                    class="btn btn-sm btn-primary"
                                    th:title="#{msg.reserva.edit}"
                                    th:text="#{msg.reserva.edit}">Editar</a>
 
-                                <a th:href="@{/reservas/delete/{id}(id=${r.id})}"
+                                <a sec:authorize="hasAnyRole('ADMIN','MANAGER')" th:href="@{/reservas/delete/{id}(id=${r.id})}"
                                    class="btn btn-sm btn-dull-danger"
                                    th:onclick="'return confirm(\'' + #{msg.reserva.cancelWarning} + '\');'"
                                    th:title="#{msg.reserva.delete}"

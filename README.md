@@ -8,7 +8,8 @@ Aplicación web de alquiler de guaridas secretas para villanos, al estilo de Air
 
 - Consultar el catálogo de guaridas, filtrarlo por nombre y precio, y ordenarlo.
 - Reservar una guarida. La aplicación comprueba que las fechas estén libres, calcula el coste y genera la factura.
-- Gestionar guaridas, salas secretas, comodidades, villanos, reservas, facturas y reseñas.
+- Publicar reseñas y consultar las reservas y facturas propias.
+- Gestionar guaridas, salas secretas, comodidades, villanos, reservas, facturas y reseñas, solo con el rol de administrador o gestor.
 - Subir imágenes de las guaridas.
 - Entrar con usuario y contraseña, o con Google, Discord o GitLab si la cuenta ya existe.
 - Usar la web en español o inglés.
@@ -40,13 +41,13 @@ mvn spring-boot:run
 
 La web queda en http://localhost:8080. Cada arranque vuelve a crear las tablas con los datos de ejemplo.
 
-Para entrar con Google, Discord o GitLab hay que añadir al `.env` las credenciales de cada servicio (`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` y equivalentes).
+Para entrar con Google, Discord o GitLab hay que añadir al `.env` las credenciales de cada servicio (`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` y equivalentes) y poner tu email en uno de los villanos de `data.sql`.
 
 ## Estructura
 
 ```
 src/main/java/com/bnbillains/
-  controllers/    Rutas de la web y API de comodidades
+  controllers/    Rutas de la web
   services/       Lógica de reservas, facturas y archivos
   repositories/   Acceso a datos
   entities/       Modelo

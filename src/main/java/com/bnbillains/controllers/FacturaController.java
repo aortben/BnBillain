@@ -1,5 +1,6 @@
 package com.bnbillains.controllers;
 
+import com.bnbillains.services.SesionService;
 import com.bnbillains.entities.Factura;
 import com.bnbillains.entities.Villano;
 import com.bnbillains.repositories.ReservaRepository;
@@ -31,7 +32,10 @@ public class FacturaController {
     private final ReservaRepository reservaRepository;
     private final VillanoRepository villanoRepository;
 
-    public FacturaController(FacturaService facturaService, ReservaRepository reservaRepository, VillanoRepository villanoRepository) {
+    private final SesionService sesionService;
+
+    public FacturaController(FacturaService facturaService, ReservaRepository reservaRepository, VillanoRepository villanoRepository, SesionService sesionService) {
+        this.sesionService = sesionService;
         this.facturaService = facturaService;
         this.reservaRepository = reservaRepository;
         this.villanoRepository = villanoRepository;
@@ -178,11 +182,12 @@ public class FacturaController {
     @GetMapping("/facturas/{id}/verDetalle")
     public String verDetalle(@PathVariable Long id, Model model) {
         return facturaService.obtenerPorId(id)
+                .filter(factura -> sesionService.puedeVer(factura.getReserva().getVillano()))
                 .map(factura -> {
                     model.addAttribute("factura", factura);
                     return "entities-html/factura-detail";
                 })
-                .orElseGet(() -> "redirect:/facturas");
+                .orElseGet(() -> "redirect:/mis-facturas");
     }
 
     @GetMapping("/mis-facturas")

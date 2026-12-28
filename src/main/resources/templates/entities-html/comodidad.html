@@ -9,7 +9,7 @@
 
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h2 class="display-5" th:text="#{msg.comodidad.title}">Gestión de Comodidades</h2>
-        <a th:href="@{/comodidades/new}" class="btn btn-primary btn-lg shadow-sm"
+        <a sec:authorize="hasAnyRole('ADMIN','MANAGER')" th:href="@{/comodidades/new}" class="btn btn-primary btn-lg shadow-sm"
            th:text="#{msg.comodidad.new}">
             + Nueva Comodidad
         </a>
@@ -58,11 +58,11 @@
 
                         <td class="text-center">
                             <div class="btn-group" role="group">
-                                <a th:href="@{/comodidades/{id}/edit(id=${comodidad.id})}"
+                                <a sec:authorize="hasAnyRole('ADMIN','MANAGER')" th:href="@{/comodidades/{id}/edit(id=${comodidad.id})}"
                                    class="btn btn-sm btn-primary"
                                    th:text="#{msg.comodidad.edit}">Editar</a>
 
-                                <a th:href="@{/comodidades/delete/{id}(id=${comodidad.id})}"
+                                <a sec:authorize="hasAnyRole('ADMIN','MANAGER')" th:href="@{/comodidades/delete/{id}(id=${comodidad.id})}"
                                    class="btn btn-sm btn-dull-danger"
                                    th:onclick="'return confirm(\'' + #{msg.comodidad.deleteCon} + '\');'"
                                    th:text="#{msg.comodidad.delete}">Eliminar</a>

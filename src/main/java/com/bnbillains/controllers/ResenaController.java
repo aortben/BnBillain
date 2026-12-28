@@ -1,5 +1,7 @@
 package com.bnbillains.controllers;
 
+import com.bnbillains.services.SesionService;
+import org.springframework.web.bind.WebDataBinder;
 import com.bnbillains.entities.Resena;
 import com.bnbillains.repositories.GuaridaRepository;
 import com.bnbillains.repositories.VillanoRepository;
@@ -27,9 +29,12 @@ public class ResenaController {
     private final VillanoRepository villanoRepository; // Para el select
     private final GuaridaRepository guaridaRepository; // Para el select
 
+    private final SesionService sesionService;
+
     public ResenaController(ResenaService resenaService,
                             VillanoRepository villanoRepository,
-                            GuaridaRepository guaridaRepository) {
+                            GuaridaRepository guaridaRepository, SesionService sesionService) {
+        this.sesionService = sesionService;
         this.resenaService = resenaService;
         this.villanoRepository = villanoRepository;
         this.guaridaRepository = guaridaRepository;
@@ -38,6 +43,12 @@ public class ResenaController {
     /**
      * Listado de Reseñas: Paginación + Filtros (Puntuación/Texto) + Ordenación.
      */
+    // El formulario solo elige el villano y la guarida: no puede cambiar sus datos
+    @InitBinder
+    public void limitarCampos(WebDataBinder binder) {
+        binder.setDisallowedFields("*.*");
+    }
+
     @GetMapping("/resenas")
     public String listar(@RequestParam(defaultValue = "1") int page,
                          @RequestParam(required = false) String search, // Filtro por comentario
@@ -118,6 +129,10 @@ public class ResenaController {
             return "forms-html/resena-form";
         }
 
+        resena.setId(null);
+        if (!sesionService.esGestor()) {
+            resena.setVillano(sesionService.villanoActual());
+        }
         resenaService.guardar(resena);
         logger.info("Reseña guardada.");
         redirectAttributes.addFlashAttribute("successMessage", "Opinión publicada.");

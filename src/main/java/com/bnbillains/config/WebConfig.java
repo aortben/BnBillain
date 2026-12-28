@@ -36,13 +36,17 @@ public class WebConfig implements WebMvcConfigurer {
             // Convertimos la ruta relativa/absoluta a una ruta absoluta del sistema
             Path path = Paths.get(uploadPath);
             String absolutePath = path.toFile().getAbsolutePath();
+            String location = path.toUri().toString();
+            if (!location.endsWith("/")) {
+                location += "/";
+            }
 
             logger.info("Configurando recursos estáticos. URL: /uploads/** -> Carpeta Física: {}", absolutePath);
 
             // Configurar Spring para servir archivos
-            // "file:/" + absolutePath + "/" es el formato que necesita Spring
+            // toUri() genera la ruta "file:" correcta en Windows, Linux y macOS
             registry.addResourceHandler("/uploads/**")
-                    .addResourceLocations("file:/" + absolutePath + "/");
+                    .addResourceLocations(location);
         } else {
             logger.error("La variable UPLOAD_PATH no está configurada en application.properties.");
         }

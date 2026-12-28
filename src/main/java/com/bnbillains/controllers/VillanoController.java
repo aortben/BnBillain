@@ -1,5 +1,6 @@
 package com.bnbillains.controllers;
 
+import com.bnbillains.services.SesionService;
 import com.bnbillains.entities.Villano;
 import com.bnbillains.repositories.VillanoRepository;
 import com.bnbillains.services.VillanoService;
@@ -28,7 +29,10 @@ public class VillanoController {
     private final FacturaService facturaService;
     private final VillanoRepository villanoRepository;
 
-    public VillanoController(VillanoService villanoService, FacturaService facturaService, VillanoRepository villanoRepository) {
+    private final SesionService sesionService;
+
+    public VillanoController(VillanoService villanoService, FacturaService facturaService, VillanoRepository villanoRepository, SesionService sesionService) {
+        this.sesionService = sesionService;
         this.villanoService = villanoService;
         this.facturaService = facturaService;
         this.villanoRepository = villanoRepository;
@@ -84,10 +88,12 @@ public class VillanoController {
         }
         
         Villano v = villano.get();
+        // Reservas y facturas solo las ven su dueño y los gestores
+        boolean verPrivado = sesionService.puedeVer(v);
         model.addAttribute("villano", v);
-        model.addAttribute("reservas", v.getReservasRealizadas() != null ? v.getReservasRealizadas() : Collections.emptyList());
+        model.addAttribute("reservas", verPrivado && v.getReservasRealizadas() != null ? v.getReservasRealizadas() : Collections.emptyList());
         model.addAttribute("resenas", v.getResenasEscritas() != null ? v.getResenasEscritas() : Collections.emptyList());
-        model.addAttribute("facturas", facturaService.obtenerFacturasPorVillano(id));
+        model.addAttribute("facturas", verPrivado ? facturaService.obtenerFacturasPorVillano(id) : Collections.emptyList());
         
         return "entities-html/villano-detail";
     }

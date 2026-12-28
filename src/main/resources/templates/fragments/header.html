@@ -44,11 +44,11 @@
                         <ul class="dropdown-menu dropdown-menu-end shadow border-purple" aria-labelledby="navbarDropdown"
                             style="background-color: #1a1a1d; border-color: #7a004b;">
                             <li><a class="dropdown-item text-light" th:href="@{/comodidades}" th:text="#{msg.header.comfort}">Comodidades</a></li>
-                            <li><a class="dropdown-item text-light" th:href="@{/salas-secretas}" th:text="#{msg.header.secretRooms}">Salas Secretas</a></li>
+                            <li sec:authorize="hasAnyRole('ADMIN','MANAGER')"><a class="dropdown-item text-light" th:href="@{/salas-secretas}" th:text="#{msg.header.secretRooms}">Salas Secretas</a></li>
                             <li><hr class="dropdown-divider bg-secondary"></li>
                             <li><a class="dropdown-item text-light" th:href="@{/resenas}" th:text="#{msg.header.reviews}">Reseñas</a></li>
                             <li><a class="dropdown-item text-light" th:href="@{/reservas}" th:text="#{msg.header.reservations}">Reservas</a></li>
-                            <li><a class="dropdown-item text-light" th:href="@{/facturas}" th:text="#{msg.header.invoices}">Facturas</a></li>
+                            <li sec:authorize="hasAnyRole('ADMIN','MANAGER')"><a class="dropdown-item text-light" th:href="@{/facturas}" th:text="#{msg.header.invoices}">Facturas</a></li>
                         </ul>
                     </li>
 

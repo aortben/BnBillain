@@ -9,7 +9,7 @@
 
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h1 class="display-5" th:text="#{msg.villano.title}">Lista de Villanos</h1>
-        <a th:href="@{/villanos/new}" class="btn btn-primary btn-lg shadow-sm"
+        <a sec:authorize="hasAnyRole('ADMIN','MANAGER')" th:href="@{/villanos/new}" class="btn btn-primary btn-lg shadow-sm"
            th:text="#{msg.villano.new}">
             + Nuevo Villano
         </a>
@@ -95,12 +95,12 @@
                                    th:title="#{msg.guarida.details}"
                                    th:text="#{msg.guarida.details}">Detalles</a>
 
-                                <a th:href="@{/villanos/{id}/edit(id=${villano.id})}"
+                                <a sec:authorize="hasAnyRole('ADMIN','MANAGER')" th:href="@{/villanos/{id}/edit(id=${villano.id})}"
                                    class="btn btn-sm btn-primary"
                                    th:title="#{msg.villano.edit}"
                                    th:text="#{msg.villano.edit}">Editar</a>
 
-                                <a th:href="@{/villanos/delete/{id}(id=${villano.id})}"
+                                <a sec:authorize="hasAnyRole('ADMIN','MANAGER')" th:href="@{/villanos/delete/{id}(id=${villano.id})}"
                                    class="btn btn-sm btn-dull-danger"
                                    th:onclick="'return confirm(\'' + #{msg.villano.deleteLiar} + '\');'"
                                    th:title="#{msg.villano.delete}"

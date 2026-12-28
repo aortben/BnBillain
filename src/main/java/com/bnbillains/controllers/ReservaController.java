@@ -1,5 +1,7 @@
 package com.bnbillains.controllers;
 
+import com.bnbillains.services.SesionService;
+import org.springframework.web.bind.WebDataBinder;
 import com.bnbillains.entities.Reserva;
 import com.bnbillains.entities.Villano;
 import com.bnbillains.repositories.GuaridaRepository;
@@ -30,12 +32,21 @@ public class ReservaController {
     private final VillanoRepository villanoRepository;
     private final GuaridaRepository guaridaRepository;
 
+    private final SesionService sesionService;
+
     public ReservaController(ReservaService reservaService,
                              VillanoRepository villanoRepository,
-                             GuaridaRepository guaridaRepository) {
+                             GuaridaRepository guaridaRepository, SesionService sesionService) {
+        this.sesionService = sesionService;
         this.reservaService = reservaService;
         this.villanoRepository = villanoRepository;
         this.guaridaRepository = guaridaRepository;
+    }
+
+    // El formulario solo elige el villano y la guarida: no puede cambiar sus datos
+    @InitBinder
+    public void limitarCampos(WebDataBinder binder) {
+        binder.setDisallowedFields("*.*");
     }
 
     @GetMapping("/reservas")
@@ -45,6 +56,10 @@ public class ReservaController {
                          @RequestParam(required = false) String sort,
                          Model model) {
 
+        // Un villano sin permisos de gestión solo ve sus propias reservas
+        if (!sesionService.esGestor()) {
+            villanoId = sesionService.villanoActual().getId();
+        }
         Sort sortObj = getSort(sort);
         List<Reserva> resultados;
 
@@ -113,6 +128,11 @@ public class ReservaController {
         }
 
         try {
+            reserva.setId(null);
+            if (!sesionService.esGestor()) {
+                reserva.setVillano(sesionService.villanoActual());
+                reserva.setEstado(false);
+            }
             reservaService.guardar(reserva);
             redirectAttributes.addFlashAttribute("successMessage", "Reserva confirmada y Factura generada.");
         } catch (Exception e) {

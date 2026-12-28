@@ -115,7 +115,7 @@
                     </div>
 
                     <div class="d-grid gap-3">
-                        <a th:href="@{/guaridas/{id}/edit(id=${guarida.id})}"
+                        <a sec:authorize="hasAnyRole('ADMIN','MANAGER')" th:href="@{/guaridas/{id}/edit(id=${guarida.id})}"
                            class="btn btn-primary btn-lg shadow"
                            th:text="#{msg.guaridaD.edit}">Editar Guarida</a>
                         <a th:href="@{/guaridas}"

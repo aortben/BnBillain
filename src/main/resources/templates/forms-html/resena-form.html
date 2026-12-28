@@ -34,7 +34,7 @@
 
                 <input type="hidden" th:field="*{id}">
 
-                <div class="mb-3">
+                <div class="mb-3" sec:authorize="hasAnyRole('ADMIN','MANAGER')">
                     <label for="villano" class="form-label text-light" th:text="#{msg.resenaForm.author}">Autor:</label>
                     <select class="form-select" id="villano" th:field="*{villano}">
                         <option value="" disabled selected th:text="#{msg.resenaForm.selectAuthor}">-- Selecciona quién escribe --</option>
