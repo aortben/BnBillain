@@ -29,17 +29,17 @@ INSERT INTO villano (nombre, alias, carne_villano, email, username, password, ro
 -- =========================================================================
 -- GOOGLE
 -- =========================================================================
-('Jack Napier', 'The Joker', '666J000001', 'alopper.daw@gmail.com', 'joker', '$2a$12$FVRijCavVZ7Qt15.CQssHe9m/6eLAdjAvOPiOKFIjMU161wApxzye', 'ROLE_ADMIN', true),
+('Jack Napier', 'The Joker', '666J000001', 'joker@example.com', 'joker', '$2a$12$FVRijCavVZ7Qt15.CQssHe9m/6eLAdjAvOPiOKFIjMU161wApxzye', 'ROLE_ADMIN', true),
 -- =========================================================================
 -- GITLAB
 -- =========================================================================
 
-('Victor Fries', 'Mr. Freeze', '000F000002', 'alvaroortegabenitez03@gmail.com', 'freeze', '$2a$12$FVRijCavVZ7Qt15.CQssHe9m/6eLAdjAvOPiOKFIjMU161wApxzye', 'ROLE_ADMIN', true),
+('Victor Fries', 'Mr. Freeze', '000F000002', 'freeze@example.com', 'freeze', '$2a$12$FVRijCavVZ7Qt15.CQssHe9m/6eLAdjAvOPiOKFIjMU161wApxzye', 'ROLE_ADMIN', true),
 
 -- =========================================================================
 -- Discord
 -- =========================================================================
-('Heinz Doofenshmirtz', 'Dr. Doofenshmirtz', '999D000003', 'jmgarciacampos06@gmail.com', 'doof', '$2a$12$FVRijCavVZ7Qt15.CQssHe9m/6eLAdjAvOPiOKFIjMU161wApxzye', 'ROLE_MANAGER', true),
+('Heinz Doofenshmirtz', 'Dr. Doofenshmirtz', '999D000003', 'doof@example.com', 'doof', '$2a$12$FVRijCavVZ7Qt15.CQssHe9m/6eLAdjAvOPiOKFIjMU161wApxzye', 'ROLE_MANAGER', true),
 
 
 -- OTROS VILLANOS DE RELLENO (Para que la web no se vea vacía)
